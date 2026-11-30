@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluación de Primeros Socorros — Rescue Life</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23c0392b'/><text x='50' y='72' text-anchor='middle' font-size='60' font-weight='900' fill='white'>+</text></svg>">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; background: linear-gradient(145deg, #f0f4f8 0%, #e2e8f0 100%); color: #2c3e50; min-height: 100vh; }
+  #root { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 16px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.9/babel.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+const LOGO = "data:image/png;base64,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";
+const WA_NUMBER = "5491178295509";
+
+// URL /exec del Apps Script de Rescue Life (planilla del formulario de asistencia).
+// Con ella el resultado le llega por mail a Rescue Life y queda en la planilla.
+let API_URL = "https://script.google.com/macros/s/AKfycbx71TF_Bxvg_V0CuEaFvVXnXSkPKM1Jy83-G93TugOI7sJvhD4ggwgL7MRCWHS4uevF/exec";
+const PARAMS = new URLSearchParams(location.search);
+if((location.hostname === "localhost" || location.hostname === "127.0.0.1") && PARAMS.get("api")) API_URL = PARAMS.get("api");   // solo para pruebas
+const CODIGO = (PARAMS.get("c") || "").trim().toUpperCase();        // viene en el link del mail del certificado
+const VERIFICAR = (PARAMS.get("verificar") || "").trim().toUpperCase(); // QR del certificado de asistencia
+const APROBACION = 60;
+
+function apiGet(q){ return fetch(API_URL + "?" + q).then(function(r){ return r.json(); }); }
+function enviarResultado(datos){
+  if(!API_URL) return Promise.reject(new Error("sin API"));
+  datos.accion = "examen";
+  return fetch(API_URL, { method:"POST", body:JSON.stringify(datos) }).then(function(r){ return r.json(); })
+    .then(function(j){ if(!j || !j.ok) throw new Error((j && j.error) || "error"); return j; });
+}
+
+const QUESTIONS = [
+  { q: "¿Cuál es la diferencia principal entre un ataque cardíaco y un paro cardiorrespiratorio?", opts: ["En el ataque cardíaco la víctima siempre pierde la conciencia.", "En el paro cardiorrespiratorio la víctima no responde y no respira; en el ataque cardíaco la víctima siempre respira.", "No hay diferencia, son términos sinónimos.", "El ataque cardíaco solo ocurre en personas mayores de 60 años."], ans: 1 },
+  { q: "Al encontrar a una víctima inconsciente en el suelo, ¿cuál es lo PRIMERO que debe hacer el socorrista?", opts: ["Iniciar compresiones torácicas de inmediato.", "Llamar al SEM.", "Verificar que la escena sea segura.", "Abrir la vía aérea con la maniobra frente-mentón."], ans: 2 },
+  { q: "¿Cuál es el ritmo correcto de compresiones torácicas en la RCP para adultos, niños y bebés?", opts: ["Al menos 60 hasta 80 compresiones por minuto.", "Al menos 100 hasta 120 compresiones por minuto.", "Al menos 80 hasta 100 compresiones por minuto.", "Al menos 120 hasta 150 compresiones por minuto."], ans: 1 },
+  { q: "En la secuencia de atención del paro cardiorrespiratorio, ¿cuánto tiempo debe observar el pecho para verificar la respiración?", opts: ["1 a 3 segundos.", "15 a 20 segundos.", "5 a 10 segundos.", "30 segundos."], ans: 2 },
+  { q: "Si está solo con un BEBÉ que no responde y no respira y no tiene teléfono celular, ¿qué debe hacer primero?", opts: ["Ir inmediatamente a llamar al SEM.", "Realizar RCP durante 2 minutos y luego ir a llamar al SEM.", "Colocarlo en posición lateral de seguridad y esperar.", "Buscar un DEA sin realizar ninguna maniobra previa."], ans: 1 },
+  { q: "Ante una obstrucción de vía aérea (OVA) PARCIAL, ¿cuál es la acción correcta?", opts: ["Realizar compresiones abdominales inmediatamente.", "Golpear la espalda de la víctima con fuerza.", "Alentar a la persona a toser.", "Iniciar la RCP de inmediato."], ans: 2 },
+  { q: "¿Cuántos golpes en la espalda y cuántas compresiones abdominales se realizan ante una OVA total en adultos y niños?", opts: ["3 golpes en la espalda y 3 compresiones abdominales.", "10 golpes en la espalda y 5 compresiones abdominales.", "5 golpes en la espalda y 5 compresiones abdominales.", "5 golpes en la espalda y 10 compresiones abdominales."], ans: 2 },
+  { q: "En una embarazada con OVA total, ¿dónde deben realizarse las compresiones?", opts: ["Sobre el abdomen, justo por encima del ombligo.", "En la espalda, entre las escápulas.", "Sobre el esternón (compresiones torácicas).", "No deben realizarse compresiones en embarazadas."], ans: 2 },
+  { q: "Al usar un DEA en un BEBÉ, ¿dónde se colocan los parches?", opts: ["Los dos en el centro del pecho, uno al lado del otro.", "Uno en el centro del pecho y otro en la espalda.", "Uno en cada brazo.", "En los bebés nunca se usa el DEA."], ans: 1 },
+  { q: "Al usar un DEA, ¿qué debe hacer mientras el dispositivo analiza el ritmo cardíaco?", opts: ["Continuar con las compresiones torácicas.", "Ventilar a la víctima.", "Alejarse y asegurarse de que nadie toque a la víctima.", "Verificar el pulso de la víctima."], ans: 2 },
+  { q: "Si la víctima tiene mucho vello en el pecho y usted debe colocar los parches del DEA, ¿qué debe hacer?", opts: ["Colocar los parches encima del vello sin importar.", "Rasurar la zona donde se colocará el parche o buscar un sitio sin vello.", "Mojar el vello para mejorar la adherencia.", "Usar dos pares de parches para mayor contacto."], ans: 1 },
+  { q: "Una persona no responde pero respira normalmente. Después de llamar al 107, ¿qué debe hacer?", opts: ["Empezar la RCP de inmediato.", "Sentarla contra una pared.", "Colocarla en posición lateral de seguridad y controlar su respiración cada minuto.", "Darle agua para que reaccione."], ans: 2 },
+  { q: "Ante una hemorragia grave de brazo o pierna que no se detiene con presión directa, ¿qué es correcto sobre el torniquete?", opts: ["Se coloca 5 a 7 cm arriba de la herida, se anota la hora y no se afloja.", "Se coloca sobre el codo o la rodilla para que ajuste mejor.", "Se afloja cada 10 minutos para que circule la sangre.", "Se retira apenas deja de sangrar."], ans: 0 },
+  { q: "¿Cuál de las siguientes acciones es INCORRECTA ante una víctima en estado de shock?", opts: ["Activar el SEM de inmediato.", "Darle agua o alimentos para mantenerla hidratada.", "Aislarla del suelo y abrigarla para evitar la pérdida de calor.", "Controlar las hemorragias visibles con presión directa."], ans: 1 },
+  { q: "Ante una convulsión, ¿cuál de las siguientes acciones es INCORRECTA?", opts: ["Despejar el área para evitar lesiones.", "Introducir un objeto en la boca de la víctima para que no se muerda la lengua.", "Proteger la cabeza de la víctima.", "Registrar la duración de la convulsión."], ans: 1 },
+  { q: "Si no sabe o no quiere hacer ventilaciones boca a boca durante la RCP, ¿qué debe hacer?", opts: ["No hacer nada hasta que llegue la ambulancia.", "Hacer solo compresiones, fuertes y rápidas, sin parar.", "Levantarle las piernas y esperar.", "Hacer una compresión cada 5 segundos."], ans: 1 },
+  { q: "¿Qué profundidad de compresión torácica se recomienda para un adulto durante la RCP?", opts: ["Al menos 3 cm.", "Al menos 5 cm.", "Al menos 8 cm.", "Al menos 10 cm."], ans: 1 },
+  { q: "Un BEBÉ atragantado no puede llorar, toser ni respirar. ¿Qué debe hacer?", opts: ["Compresiones abdominales, como en un adulto.", "Sacudirlo cabeza abajo.", "Alternar 5 golpes en la espalda y 5 compresiones en el pecho con dos dedos.", "Meterle el dedo en la boca para buscar el objeto."], ans: 2 },
+  { q: "Ante una quemadura, ¿cuál es la acción correcta?", opts: ["Aplicar hielo directamente sobre la piel.", "Enfriar con agua corriente durante 10 a 20 minutos.", "Cubrirla con manteca o pasta dental.", "Reventar las ampollas para que sane más rápido."], ans: 1 },
+  { q: "¿Qué debe hacer inmediatamente después de que el DEA da una descarga?", opts: ["Esperar a ver si la persona despierta.", "Retomar la RCP de inmediato, empezando por las compresiones.", "Despegar los parches del pecho.", "Apagar el DEA."], ans: 1 },
+];
+
+const LETTERS = ["A", "B", "C", "D"];
+
+function fmt(s) { return Math.floor(s/60).toString().padStart(2,"0")+":"+(s%60).toString().padStart(2,"0"); }
+
+const S = {
+  page: { minHeight:"100vh", display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", padding:"24px 16px" },
+  logo: { display:"flex", alignItems:"center", justifyContent:"center", marginBottom:20 },
+  card: { background:"#fff", borderRadius:16, padding:"44px 32px", maxWidth:480, width:"100%", boxShadow:"0 4px 24px rgba(0,0,0,0.08)", display:"flex", flexDirection:"column", alignItems:"center", textAlign:"center" },
+  title: { fontSize:24, fontWeight:800, margin:"0 0 8px", color:"#1a5276", lineHeight:1.25 },
+  sub: { fontSize:14, color:"#7a8a9a", margin:"0 0 20px" },
+  chips: { display:"flex", gap:8, marginBottom:24, flexWrap:"wrap", justifyContent:"center" },
+  chip: { fontSize:12, fontWeight:600, padding:"4px 12px", borderRadius:20, background:"#eaf2f8", color:"#1a5276" },
+  input: { width:"100%", padding:"14px 16px", borderRadius:10, border:"2px solid #d5dce4", fontSize:15, outline:"none", marginBottom:12, textAlign:"center", boxSizing:"border-box" },
+  btn: { padding:"14px 32px", borderRadius:10, border:"none", background:"#c0392b", color:"#fff", fontSize:15, fontWeight:700, cursor:"pointer" },
+  btn2: { padding:"14px 24px", borderRadius:10, border:"2px solid #d5dce4", background:"#fff", color:"#2c3e50", fontSize:15, fontWeight:600, cursor:"pointer" },
+  timer: { position:"fixed", top:16, right:20, background:"#fff", padding:"8px 16px", borderRadius:10, fontSize:15, fontWeight:700, color:"#c0392b", boxShadow:"0 2px 10px rgba(0,0,0,0.08)", fontVariantNumeric:"tabular-nums", zIndex:10 },
+  qcard: { background:"#fff", borderRadius:16, padding:"0 32px 32px", maxWidth:620, width:"100%", boxShadow:"0 4px 24px rgba(0,0,0,0.08)", overflow:"hidden" },
+  pbar: { height:5, background:"#e8ecf1", margin:"0 -32px 24px" },
+  pfill: { height:"100%", background:"linear-gradient(90deg, #c0392b, #e74c3c)", borderRadius:"0 4px 4px 0", transition:"width 0.35s ease" },
+  qnum: { fontSize:14, fontWeight:800, color:"#c0392b" },
+  qtot: { fontWeight:500, color:"#9aabb8" },
+  qtxt: { fontSize:17, fontWeight:700, lineHeight:1.45, margin:"0 0 24px", color:"#2c3e50" },
+  opts: { display:"flex", flexDirection:"column", gap:10, marginBottom:28 },
+  nav: { display:"flex", justifyContent:"space-between" },
+  dots: { display:"flex", gap:6, marginTop:16, flexWrap:"wrap", justifyContent:"center" },
+  badge: { padding:"6px 20px", borderRadius:20, fontSize:14, fontWeight:800, letterSpacing:1.5 },
+  waBtn: { padding:"16px 28px", borderRadius:12, border:"none", fontSize:16, fontWeight:700, cursor:"pointer", marginTop:20, width:"100%", display:"flex", alignItems:"center", justifyContent:"center", gap:10, background:"#25D366", color:"#fff" },
+  rItem: { background:"#fff", borderRadius:12, padding:"20px 20px 16px", marginBottom:16, borderLeft:"4px solid", boxShadow:"0 2px 10px rgba(0,0,0,0.05)" },
+};
+
+function LogoImg({ size }) {
+  return <img src={LOGO} alt="Rescue Life" style={{ height: size || 80, width: "auto", objectFit: "contain" }} />;
+}
+
+function Start({ onStart, alumno, cargando }) {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [dni, setDni] = useState("");
+  useEffect(function(){ if(alumno){ setName(alumno.nombre || ""); setEmail(alumno.email || ""); setDni(alumno.dni || ""); } }, [alumno]);
+  const valid = name.trim() && email.includes("@") && email.includes(".") && !cargando;
+  if(alumno) return (
+    <div style={S.card}>
+      <div style={S.logo}><LogoImg size={90} /></div>
+      <h1 style={S.title}>Evaluación de Primeros Socorros</h1>
+      <p style={S.sub}>20 preguntas · opción múltiple · se aprueba con el {APROBACION}%</p>
+      <p style={{fontSize:16, color:"#2c3e50", margin:"0 0 6px"}}>Hola, <b>{alumno.nombre}</b></p>
+      <p style={{fontSize:13, color:"#7a8a9a", margin:"0 0 22px"}}>Al terminar, tu resultado le llega directamente a Rescue Life.</p>
+      <button style={S.btn} onClick={function(){onStart(name.trim(), email.trim(), dni);}}>Comenzar evaluación</button>
+      <p style={{fontSize:12, color:"#9aabb8", margin:"14px 0 0"}}>¿No sos {alumno.nombre}? Pedí tu link a Rescue Life.</p>
+    </div>
+  );
+  return (
+    <div style={S.card}>
+      <div style={S.logo}><LogoImg size={90} /></div>
+      <h1 style={S.title}>Evaluación de Primeros Socorros</h1>
+      <p style={S.sub}>20 preguntas · opción múltiple · dificultad media</p>
+      <div style={S.chips}><div style={S.chip}>ACES</div><div style={S.chip}>Manual completo</div></div>
+      <input style={S.input} placeholder="Nombre y apellido" value={name} onChange={function(e){setName(e.target.value);}} />
+      <input style={S.input} inputMode="numeric" placeholder="DNI (sin puntos)" value={dni} onChange={function(e){setDni(e.target.value.replace(/\D/g, ""));}} />
+      <input style={{...S.input, marginBottom:16}} type="email" placeholder="Tu email" value={email} onChange={function(e){setEmail(e.target.value);}} />
+      <button style={{...S.btn, opacity:valid?1:0.45, cursor:valid?"pointer":"default"}} disabled={!valid} onClick={function(){onStart(name.trim(), email.trim(), dni);}}>{cargando ? "Cargando…" : "Comenzar evaluación"}</button>
+    </div>
+  );
+}
+
+function Question({ index, total, question, selected, onSelect, onNext, onPrev, onFinish, isLast }) {
+  var pct = ((index+1)/total)*100;
+  return (
+    <div style={S.qcard}>
+      <div style={S.pbar}><div style={{...S.pfill, width:pct+"%"}} /></div>
+      <div style={{display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:8}}>
+        <span style={S.qnum}>{index+1}<span style={S.qtot}> / {total}</span></span>
+      </div>
+      <h2 style={S.qtxt}>{question.q}</h2>
+      <div style={S.opts}>
+        {question.opts.map(function(opt,i) {
+          var a = selected===i;
+          return (
+            <button key={i} onClick={function(){onSelect(i);}} style={{display:"flex", alignItems:"center", gap:14, padding:"14px 16px", borderRadius:10, border:"2px solid "+(a?"#c0392b":"#d5dce4"), background:a?"#fdecea":"#fff", cursor:"pointer", textAlign:"left", fontSize:15, lineHeight:1.4, transition:"all 0.15s"}}>
+              <span style={{width:30, height:30, minWidth:30, borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", fontSize:13, fontWeight:800, background:a?"#c0392b":"#e8ecf1", color:a?"#fff":"#5a6a7a", transition:"all 0.15s"}}>{LETTERS[i]}</span>
+              <span style={{flex:1}}>{opt}</span>
+            </button>
+          );
+        })}
+      </div>
+      <div style={S.nav}>
+        <button style={{...S.btn2, visibility:index===0?"hidden":"visible"}} onClick={onPrev}>← Anterior</button>
+        {isLast
+          ? <button style={{...S.btn, opacity:selected!==null?1:0.45}} disabled={selected===null} onClick={onFinish}>Finalizar ✓</button>
+          : <button style={{...S.btn, opacity:selected!==null?1:0.45}} disabled={selected===null} onClick={onNext}>Siguiente →</button>
+        }
+      </div>
+    </div>
+  );
+}
+
+function Results({ name, email, answers, elapsed, envio, onReview, onRestart }) {
+  var correct = answers.filter(function(a,i){return a===QUESTIONS[i].ans;}).length;
+  var pct = Math.round((correct/QUESTIONS.length)*100);
+  var passed = pct >= APROBACION;
+  var [sent, setSent] = useState(false);
+
+  var now = new Date();
+  var fecha = now.getDate().toString().padStart(2,"0")+"/"+(now.getMonth()+1).toString().padStart(2,"0")+"/"+now.getFullYear()+" "+now.getHours().toString().padStart(2,"0")+":"+now.getMinutes().toString().padStart(2,"0");
+
+  function sendWhatsApp() {
+    var msg = "📋 *RESULTADO EVALUACIÓN*\n";
+    msg += "*RESCUE LIFE - Primeros Socorros*\n";
+    msg += "━━━━━━━━━━━━━━━━━━━━━\n\n";
+    msg += "👤 *Alumno:* " + name + "\n";
+    msg += "📧 *Email:* " + email + "\n";
+    msg += "📅 *Fecha:* " + fecha + "\n";
+    msg += "⏱ *Tiempo:* " + fmt(elapsed) + "\n\n";
+    msg += "🎯 *Puntaje:* " + correct + "/" + QUESTIONS.length + " (*" + pct + "%*)\n";
+    msg += "📊 *Estado:* " + (passed ? "✅ *APROBADO*" : "❌ *DESAPROBADO*") + "\n\n";
+    msg += "━━━━━━━━━━━━━━━━━━━━━\n";
+    msg += "📝 *DETALLE POR PREGUNTA:*\n\n";
+
+    QUESTIONS.forEach(function(q, i) {
+      var u = answers[i];
+      var ok = u === q.ans;
+      msg += (ok ? "✅" : "❌") + " *" + (i+1) + ".* " + q.q + "\n";
+      msg += "   → " + LETTERS[u] + ") " + q.opts[u] + "\n";
+      if (!ok) {
+        msg += "   _Correcta: " + LETTERS[q.ans] + ") " + q.opts[q.ans] + "_\n";
+      }
+      msg += "\n";
+    });
+
+    var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+    window.open(url, "_blank");
+    setSent(true);
+  }
+
+  return (
+    <div style={S.card}>
+      <div style={S.logo}><LogoImg size={70} /></div>
+      <h1 style={{fontSize:22, fontWeight:800, margin:"0 0 4px", color:"#1a5276"}}>Resultado de la Evaluación</h1>
+      <p style={{fontSize:16, color:"#555", margin:"0 0 2px", fontWeight:600}}>{name}</p>
+      <p style={{fontSize:13, color:"#9aabb8", margin:"0 0 20px"}}>{email}</p>
+      <div style={{marginBottom:16}}>
+        <svg viewBox="0 0 120 120" style={{width:150, height:150}}>
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#e8ecf1" strokeWidth="10" />
+          <circle cx="60" cy="60" r="52" fill="none" stroke={passed?"#1a7a4c":"#c0392b"} strokeWidth="10" strokeDasharray={(pct/100)*327+" 327"} strokeLinecap="round" transform="rotate(-90 60 60)" />
+          <text x="60" y="55" textAnchor="middle" style={{fontSize:32, fontWeight:700, fill:passed?"#1a7a4c":"#c0392b"}}>{pct}%</text>
+          <text x="60" y="75" textAnchor="middle" style={{fontSize:13, fill:"#7a8a9a"}}>{correct}/{QUESTIONS.length}</text>
+        </svg>
+      </div>
+      <div style={{...S.badge, background:passed?"#e8f8f0":"#fdecea", color:passed?"#1a7a4c":"#c0392b"}}>{passed?"APROBADO":"DESAPROBADO"}</div>
+      <p style={{fontSize:14, color:"#7a8a9a", marginTop:10}}>Tiempo: {fmt(elapsed)}</p>
+
+      {envio === "ok" && <div style={{marginTop:18, padding:"12px 16px", borderRadius:10, background:"#e8f8f0", color:"#1a7a4c", fontSize:14, fontWeight:600}}>✓ Tu resultado ya le llegó a Rescue Life.</div>}
+      {envio === "enviando" && <p style={{marginTop:18, fontSize:14, color:"#7a8a9a"}}>Enviando tu resultado a Rescue Life…</p>}
+      {envio === "error" && <p style={{marginTop:18, fontSize:13, color:"#c0392b"}}>No pudimos enviarlo automáticamente. Mandalo por WhatsApp:</p>}
+      {envio === "error" && <>
+      <button style={{...S.waBtn, background: sent ? "#1a7a4c" : "#25D366"}} onClick={sendWhatsApp}>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        {sent ? "✓ WhatsApp abierto — enviá el mensaje" : "Enviar resultado por WhatsApp"}
+      </button>
+      {!sent && <p style={{fontSize:12, color:"#9aabb8", margin:"8px 0 0"}}>Se abre WhatsApp con el resultado listo para enviar</p>}
+      {sent && <p style={{fontSize:12, color:"#1a7a4c", margin:"8px 0 0", fontWeight:600}}>Tocá "Enviar" en WhatsApp para completar</p>}
+      </>}
+
+      <div style={{display:"flex", gap:12, marginTop:20, flexWrap:"wrap", justifyContent:"center"}}>
+        <button style={{...S.btn, background:"#1a5276"}} onClick={onReview}>Ver corrección</button>
+        <button style={S.btn2} onClick={onRestart}>Reintentar</button>
+      </div>
+    </div>
+  );
+}
+
+function Review({ answers, onBack }) {
+  return (
+    <div style={{maxWidth:680, width:"100%"}}>
+      <div style={{display:"flex", alignItems:"center", gap:12, marginBottom:20}}>
+        <LogoImg size={40} />
+        <h2 style={{fontSize:22, fontWeight:800, color:"#1a5276"}}>Corrección detallada</h2>
+      </div>
+      {QUESTIONS.map(function(q,qi) {
+        var u = answers[qi]; var ok = u===q.ans;
+        return (
+          <div key={qi} style={{...S.rItem, borderLeftColor:ok?"#1a7a4c":"#c0392b"}}>
+            <p style={{fontSize:15, fontWeight:600, lineHeight:1.45, margin:"0 0 12px"}}><span style={{color:"#c0392b", fontWeight:700}}>{qi+1}.</span> {q.q}</p>
+            {q.opts.map(function(opt,oi) {
+              var isU=u===oi, isR=q.ans===oi;
+              var bg="transparent", bd="1px solid transparent";
+              if(isR){bg="#e8f8f0";bd="1px solid #1a7a4c";}
+              else if(isU&&!isR){bg="#fdecea";bd="1px solid #c0392b";}
+              return (
+                <div key={oi} style={{display:"flex", alignItems:"center", padding:"8px 12px", borderRadius:8, marginBottom:6, fontSize:14, lineHeight:1.4, background:bg, border:bd}}>
+                  <span style={{fontWeight:600, marginRight:8, color:"#5a6a7a", minWidth:20}}>{LETTERS[oi]})</span>
+                  <span style={{flex:1}}>{opt}</span>
+                  {isR && <span style={{marginLeft:"auto", color:"#1a7a4c", fontWeight:700, fontSize:13, whiteSpace:"nowrap"}}>✓ Correcta</span>}
+                  {isU&&!isR && <span style={{marginLeft:"auto", color:"#c0392b", fontWeight:700, fontSize:13, whiteSpace:"nowrap"}}>✗ Tu rta</span>}
+                </div>
+              );
+            })}
+          </div>
+        );
+      })}
+      <button style={{...S.btn, marginTop:24}} onClick={onBack}>← Volver al resultado</button>
+    </div>
+  );
+}
+
+// Página de verificación del certificado de asistencia (QR): ?verificar=RL-XXXXX-XXXXX
+function Verify() {
+  var [v, setV] = useState(null);
+  useEffect(function(){
+    if(!API_URL){ setV({ok:false}); return; }
+    apiGet("verificar=" + encodeURIComponent(VERIFICAR)).then(setV, function(){ setV({ok:false}); });
+  }, []);
+  var cont;
+  if(!v) cont = <p style={S.sub}>Consultando el registro de Rescue Life…</p>;
+  else if(!v.ok) cont = <p style={{...S.sub, color:"#c0392b"}}>No pudimos consultar el registro en este momento. Probá de nuevo más tarde.</p>;
+  else if(!v.valido) cont = <div style={{...S.badge, background:"#fdecea", color:"#c0392b"}}>CÓDIGO NO REGISTRADO</div>;
+  else cont = <>
+    <div style={{...S.badge, background:"#e8f8f0", color:"#1a7a4c", marginBottom:16}}>CERTIFICADO VÁLIDO</div>
+    <p style={{fontSize:18, fontWeight:700, color:"#2c3e50", margin:"0 0 4px"}}>{v.nombre}</p>
+    {v.dni && <p style={{fontSize:13, color:"#7a8a9a", margin:"0 0 12px"}}>DNI {v.dni}</p>}
+    <p style={{fontSize:14, color:"#2c3e50", margin:0}}>Asistió a la capacitación presencial «{v.curso}» ({v.horas} horas) el {v.fecha}.</p>
+    {v.examen && /Aprob/.test(v.examen) && <p style={{fontSize:13, color:"#1a7a4c", margin:"10px 0 0", fontWeight:600}}>Examen final: {v.examen}</p>}
+  </>;
+  return (
+    <div style={S.card}>
+      <div style={S.logo}><LogoImg size={80} /></div>
+      <h1 style={S.title}>Verificación de certificado</h1>
+      <p style={{fontSize:13, color:"#9aabb8", margin:"0 0 18px", letterSpacing:1}}>{VERIFICAR}</p>
+      {cont}
+    </div>
+  );
+}
+
+function App() {
+  var [screen, setScreen] = useState("start");
+  var [name, setName] = useState("");
+  var [email, setEmail] = useState("");
+  var [dni, setDni] = useState("");
+  var [alumno, setAlumno] = useState(null);
+  var [cargando, setCargando] = useState(!!(CODIGO && API_URL));
+  var [envio, setEnvio] = useState("");
+
+  useEffect(function(){
+    if(!CODIGO || !API_URL) return;
+    apiGet("alumno=" + encodeURIComponent(CODIGO)).then(function(j){ if(j && j.ok) setAlumno(j); })
+      .catch(function(){}).then(function(){ setCargando(false); });
+  }, []);
+  var [cur, setCur] = useState(0);
+  var [ans, setAns] = useState(Array(QUESTIONS.length).fill(null));
+  var [elapsed, setElapsed] = useState(0);
+  var [timerOn, setTimerOn] = useState(false);
+
+  useEffect(function(){
+    if(!timerOn) return;
+    var id = setInterval(function(){ setElapsed(function(e){ return e+1; }); }, 1000);
+    return function(){ clearInterval(id); };
+  }, [timerOn]);
+
+  function start(n,em,d){ setName(n); setEmail(em); setDni(d || ""); setAns(Array(QUESTIONS.length).fill(null)); setCur(0); setElapsed(0); setEnvio(""); setTimerOn(true); setScreen("quiz"); }
+  function pick(i){ setAns(function(p){ var c=p.slice(); c[cur]=i; return c; }); }
+  function finish(){
+    setTimerOn(false); setScreen("results");
+    var correctas = ans.filter(function(a,i){ return a === QUESTIONS[i].ans; }).length;
+    var detalle = QUESTIONS.map(function(q,i){
+      var u = ans[i];
+      return { n:i+1, q:q.q, ok:u === q.ans, elegida:u === null ? "(sin responder)" : LETTERS[u] + ") " + q.opts[u], correcta:LETTERS[q.ans] + ") " + q.opts[q.ans] };
+    });
+    setEnvio("enviando");
+    enviarResultado({ codigo:CODIGO, nombre:name, email:email, dni:dni, correctas:correctas, total:QUESTIONS.length, tiempo:fmt(elapsed), detalle:detalle })
+      .then(function(){ setEnvio("ok"); }, function(){ setEnvio("error"); });
+  }
+
+  if(VERIFICAR) return <div style={S.page}><Verify /></div>;
+
+  return (
+    <div style={S.page}>
+      {screen==="start" && <Start onStart={start} alumno={alumno} cargando={cargando} />}
+      {screen==="quiz" && <>
+        <div style={S.timer}>{fmt(elapsed)}</div>
+        <Question index={cur} total={QUESTIONS.length} question={QUESTIONS[cur]} selected={ans[cur]} onSelect={pick} onNext={function(){setCur(function(c){return c+1;});}} onPrev={function(){setCur(function(c){return c-1;});}} onFinish={finish} isLast={cur===QUESTIONS.length-1} />
+        <div style={S.dots}>
+          {QUESTIONS.map(function(_,i){
+            return <button key={i} onClick={function(){setCur(i);}} title={"Pregunta "+(i+1)} style={{width:10, height:10, borderRadius:"50%", border:"none", cursor:"pointer", padding:0, background:i===cur?"#c0392b":ans[i]!==null?"#e74c3c":"#d5dce4", transition:"background 0.2s"}} />;
+          })}
+        </div>
+      </>}
+      {screen==="results" && <Results name={name} email={email} answers={ans} elapsed={elapsed} envio={envio} onReview={function(){setScreen("review");}} onRestart={function(){setScreen("start"); if(!alumno){ setName(""); setEmail(""); setDni(""); }}} />}
+      {screen==="review" && <Review answers={ans} onBack={function(){setScreen("results");}} />}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
