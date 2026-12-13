@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Subir documentación · Legajo al Día · GS. Consultores</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#16305C">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14.75 0 88.5 88.5'%3E%3Cpath fill='%235A9EC8' d='M0 17.5 29.5 0v18.5l-13.91 8.25z'/%3E%3Cpath fill='%23006EB0' d='M29.5 0 59 17.5l-15.59 9.25L29.5 18.5z'/%3E%3Cpath fill='%230B6EAE' d='M59 17.5 37.09 30.5l16.01 9.5L59 36.5z'/%3E%3Cpath fill='%230070AD' d='M0 17.5 59 52.5V71L0 36z'/%3E%3Cpath fill='%230870B0' d='M0 71 21.91 58 5.9 48.5 0 52z'/%3E%3Cpath fill='%235A9BC4' d='M29.5 88.5 0 71l15.59-9.25L29.5 70z'/%3E%3Cpath fill='%2300669E' d='M59 71 29.5 88.5V70l13.91-8.25z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --navy:#16305C; --navy3:#0A1830; --ink:#0E1A30; --blue:#0070AD; --sky:#5A9EC8; --aqua:#A0D5DC;
+  --orange:#E2653A; --orange2:#C9502A; --bg:#F4F6FA; --card:#fff; --muted:#5B6782; --line:#DCE2EC; --soft:#EEF2F8;
+  --ok:#1FA855; --bad:#D1393B; --warn:#B7791F; --r:20px; --r2:14px;
+  --sh:0 1px 2px rgba(14,26,48,.05), 0 14px 34px rgba(14,26,48,.08);
+  --display:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 var(--body); -webkit-font-smoothing:antialiased; display:flex; flex-direction:column; min-height:100vh}
+main{flex:1}
+button,input,textarea{font:inherit; color:inherit}
+[hidden]{display:none !important}
+h1,h2,h3{font-family:var(--display); margin:0; line-height:1.15}
+.wrap{width:100%; max-width:920px; margin:0 auto; padding:0 16px}
+.ico{width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.ico.f{fill:currentColor; stroke:none}
+:focus-visible{outline:3px solid var(--orange); outline-offset:3px}
+header.top{background:var(--navy); color:#fff}
+header.top .wrap{display:flex; align-items:center; gap:12px; min-height:62px}
+.brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:#fff}
+.brand svg{width:22px; height:33px}
+.brand b{display:block; font:800 15px/1 var(--display); letter-spacing:.04em}
+.brand small{display:block; font-size:11.5px; color:var(--aqua)}
+.hero{background:linear-gradient(160deg, var(--navy) 0%, var(--navy3) 100%); color:#fff; padding:30px 0 80px}
+.hero .k{font:600 12.5px/1.2 var(--body); letter-spacing:.16em; text-transform:uppercase; color:var(--orange)}
+.hero h1{font-size:clamp(26px,4.4vw,40px); font-weight:800; font-stretch:92%; margin:10px 0 10px}
+.hero p{margin:0; color:#D3DEEE; max-width:640px}
+.barra{margin-top:18px; max-width:520px}
+.barra .t{display:flex; justify-content:space-between; font-size:13.5px; color:#D3DEEE; margin-bottom:6px}
+.barra .b{height:10px; border-radius:999px; background:rgba(255,255,255,.14); overflow:hidden}
+.barra .b i{display:block; height:100%; width:0; background:var(--orange); border-radius:999px; transition:width .4s}
+.cuerpo{margin-top:-56px; padding-bottom:48px}
+.card{background:var(--card); border-radius:var(--r); box-shadow:var(--sh); padding:20px}
+@media (min-width:640px){ .card{padding:28px} }
+.card + .card{margin-top:18px}
+.card h2{font-size:19px; font-weight:800; color:var(--navy); margin-bottom:4px}
+.card p.sub{margin:0 0 14px; color:var(--muted); font-size:14px}
+.doc{display:grid; grid-template-columns:1fr auto; gap:8px 14px; align-items:center; padding:14px 0; border-top:1px solid var(--line)}
+.doc:first-of-type{border-top:0}
+.doc b{display:block; color:var(--ink); font-size:15px; line-height:1.35}
+.doc small{display:block; color:var(--muted); font-size:13px; margin-top:2px}
+.doc .obs{color:#8E1F21}
+.pill{display:inline-block; margin-top:6px; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:600}
+.pill.pendiente{background:#FFF3E0; color:#9A4E12}
+.pill.recibido{background:#E8F1FB; color:#0F4C81}
+.pill.aprobado{background:#E6F6EC; color:#146C38}
+.pill.observado{background:#FDECEC; color:#8E1F21}
+.doc .prog{grid-column:1 / -1; font-size:13px; color:var(--muted)}
+.doc .prog.err{color:var(--bad)}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; cursor:pointer; text-decoration:none; font-weight:600; border-radius:999px; padding:10px 18px; background:var(--orange); color:#fff; font-size:14.5px; white-space:nowrap}
+.btn:hover{background:var(--orange2)}
+.btn.sec{background:var(--soft); color:var(--navy)}
+.btn.sec:hover{background:var(--line)}
+.btn.wa{background:#1FA855}
+.btn[disabled]{opacity:.6; cursor:wait}
+.inp{width:100%; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px; font-size:15px; margin-top:8px}
+.inp:focus{border-color:var(--sky); outline:none}
+.estado{text-align:center; padding:40px 22px}
+.estado h2{font-size:24px; margin-bottom:8px}
+.estado p{color:var(--muted); max-width:520px; margin:0 auto 16px}
+.spin{width:18px; height:18px; border-radius:50%; border:2.5px solid rgba(22,48,92,.2); border-top-color:var(--navy); animation:gira .8s linear infinite; display:inline-block; vertical-align:-3px}
+@keyframes gira{to{transform:rotate(360deg)}}
+.file-i{position:absolute; left:-9999px; width:1px; height:1px; opacity:0}
+footer.pf{background:var(--navy3); color:#9FB0CC; font-size:13px; padding:20px 0}
+footer.pf a{color:#C9D6EA}
+@media (max-width:520px){ .doc{grid-template-columns:1fr} .doc .btn{justify-self:start} }
+@media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important} }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gs1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="29.5" y2="0"><stop offset="0" stop-color="#A0D5DC"/><stop offset="1" stop-color="#5A9EC8"/></linearGradient>
+    <linearGradient id="gs2" gradientUnits="userSpaceOnUse" x1="29.5" y1="0" x2="59" y2="0"><stop offset="0" stop-color="#5598C0"/><stop offset="1" stop-color="#006EB0"/></linearGradient>
+    <linearGradient id="gs4" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="59" y2="0"><stop offset="0" stop-color="#0070AD"/><stop offset="1" stop-color="#A0D7DC"/></linearGradient>
+  </defs>
+  <symbol id="gs-iso" viewBox="0 0 59 88.5">
+    <path fill="url(#gs1)" d="M0 17.5 29.5 0v18.5l-13.91 8.25z"/><path fill="url(#gs2)" d="M29.5 0 59 17.5l-15.59 9.25L29.5 18.5z"/>
+    <path fill="#0B6EAE" d="M59 17.5 37.09 30.5l16.01 9.5L59 36.5z"/><path fill="url(#gs4)" d="M0 17.5 59 52.5V71L0 36z"/>
+    <path fill="#0870B0" d="M0 71 21.91 58 5.9 48.5 0 52z"/><path fill="#5A9BC4" d="M29.5 88.5 0 71l15.59-9.25L29.5 70z"/><path fill="#00669E" d="M59 71 29.5 88.5V70l13.91-8.25z"/>
+  </symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://gsconsultoresargentina.com/"><svg aria-hidden="true"><use href="#gs-iso"/></svg><span><b>GS. CONSULTORES</b><small>Legajo al Día</small></span></a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="k">Subir documentación</span>
+    <h1 id="titulo">Documentación de su empresa</h1>
+    <p id="bajada">Suba cada documento en su lugar: puede hacerlo de a poco y volver con este mismo enlace cuando quiera. Sirven PDF, fotos o archivos de Office.</p>
+    <div class="barra" id="barra" hidden><div class="t"><span id="barraTxt"></span><span id="barraPct"></span></div><div class="b"><i id="barraI"></i></div></div>
+  </div>
+</section>
+
+<main class="wrap cuerpo">
+  <div class="card estado" id="cargandoBox"><p><span class="spin"></span> Cargando la lista de documentos…</p></div>
+  <div class="card estado" id="errorBox" hidden>
+    <h2>No pudimos abrir su lista</h2>
+    <p id="errorTxt"></p>
+    <a class="btn wa" href="https://wa.me/5491178295509" target="_blank" rel="noopener"><svg class="ico f"><use href="#i-wa"/></svg> Escribir por WhatsApp</a>
+  </div>
+  <div id="grupos"></div>
+</main>
+
+<footer class="pf"><div class="wrap">GS. Consultores · Tel. y WhatsApp 11 7829 5509 · <a href="mailto:Contacto@gsconsultoresargentina.com">Contacto@gsconsultoresargentina.com</a></div></footer>
+
+<input class="file-i" type="file" id="archivo" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.ods,image/*">
+
+<script>
+"use strict";
+/* El mismo Apps Script de la web (Legajo.gs). Para probar en la compu: subir.html?api=/mock-api&c=... */
+var API_URL = "https://script.google.com/macros/s/AKfycbz2WvlHX4MuI8La5S-SsHoa8RwcPdsoybEi2ioN0Xamcw48BTG8hwCehpyIfrjKYXhfgw/exec";
+var MAX_ARCHIVO = 10 * 1024 * 1024;
+(function(){
+  var h = location.hostname;
+  if(h === "localhost" || h === "127.0.0.1"){
+    var m = /[?&]api=([^&]+)/.exec(location.search);
+    if(m) API_URL = decodeURIComponent(m[1]);
+  }
+})();
+var TOKEN = (function(){ var m = /[?&]c=([\w.-]+)/.exec(location.search); return m ? m[1] : ""; })();
+var ESTADOS = {pendiente:"Falta", recibido:"Recibido · en revisión", aprobado:"Aprobado", observado:"Hay que corregirlo"};
+var DOCS = {};       // k -> item
+var destino = "";    // k del documento al que va el próximo archivo
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+function api(cuerpo){
+  cuerpo.accion = "legajo"; cuerpo.c = TOKEN;
+  return fetch(API_URL, {method:"POST", body:JSON.stringify(cuerpo)})
+    .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function(res){ if(!res || !res.ok){ var e = new Error((res && res.error) || "Sin respuesta del servidor."); e.publico = !!(res && res.error); throw e; } return res; });
+}
+function leerArchivo(f){
+  return new Promise(function(ok, mal){
+    function crudo(){
+      var r = new FileReader();
+      r.onload = function(){ ok({nombre:f.name, tipo:f.type || "application/octet-stream", b64:String(r.result).split(",")[1] || ""}); };
+      r.onerror = function(){ mal(new Error("No se pudo leer " + f.name)); };
+      r.readAsDataURL(f);
+    }
+    if(!/^image\/(jpeg|png|webp)$/.test(f.type) || f.size < 700 * 1024) return crudo();
+    var img = new Image(), url = URL.createObjectURL(f);
+    img.onload = function(){
+      var k = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight)), cv = document.createElement("canvas");
+      cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k);
+      var cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url);
+      ok({nombre:f.name.replace(/\.[^.]+$/, "") + ".jpg", tipo:"image/jpeg", b64:cv.toDataURL("image/jpeg", 0.85).split(",")[1]});
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); crudo(); };
+    img.src = url;
+  });
+}
+
+function pintarItem(d){
+  var el = document.querySelector('[data-doc="' + d.k + '"]');
+  if(!el) return;
+  el.querySelector(".pill").className = "pill " + d.estado;
+  el.querySelector(".pill").textContent = ESTADOS[d.estado] + (d.archivos ? " · " + d.archivos + (d.archivos === 1 ? " archivo" : " archivos") : "");
+  var obs = el.querySelector(".obs");
+  obs.hidden = !(d.estado === "observado" && d.obs);
+  obs.textContent = d.obs ? "Observación: " + d.obs : "";
+  el.querySelector(".btn").textContent = d.archivos ? "Subir otro" : "Subir";
+}
+function pintarBarra(){
+  var ks = Object.keys(DOCS).filter(function(k){ return k !== "otro" && !DOCS[k].opcional; });
+  var listos = ks.filter(function(k){ return DOCS[k].estado === "recibido" || DOCS[k].estado === "aprobado"; }).length;
+  var pct = ks.length ? Math.round(listos * 100 / ks.length) : 0;
+  $("barraTxt").textContent = listos + " de " + ks.length + " documentos recibidos";
+  $("barraPct").textContent = pct + " %";
+  $("barraI").style.width = pct + "%";
+  $("barra").hidden = false;
+}
+function pintar(res){
+  $("titulo").textContent = res.empresa;
+  DOCS = {};
+  $("grupos").innerHTML = res.grupos.map(function(g){
+    return '<section class="card"><h2>' + esc(g.g) + '</h2>' + (g.d ? '<p class="sub">' + esc(g.d) + '</p>' : '') +
+      g.items.map(function(d){
+        DOCS[d.k] = d;
+        return '<div class="doc" data-doc="' + esc(d.k) + '"><div><b>' + esc(d.t) + (d.opcional ? ' <span style="font-weight:400;color:#5B6782">(si corresponde)</span>' : '') + '</b>' +
+          (d.d ? '<small>' + esc(d.d) + '</small>' : '') + '<small class="obs" hidden></small>' +
+          (d.k === "otro" ? '<input class="inp" id="otroDesc" maxlength="120" placeholder="¿Qué documento es? Ej.: habilitación del vehículo">' : '') +
+          '<span class="pill"></span></div>' +
+          '<button class="btn" type="button" data-subir="' + esc(d.k) + '">Subir</button><div class="prog" hidden></div></div>';
+      }).join("") + '</section>';
+  }).join("");
+  Object.keys(DOCS).forEach(function(k){ pintarItem(DOCS[k]); });
+  pintarBarra();
+}
+
+function subir(k, files){
+  var el = document.querySelector('[data-doc="' + k + '"]'), prog = el.querySelector(".prog"), btn = el.querySelector(".btn");
+  var lista = Array.prototype.slice.call(files, 0, 10), hechos = 0, errores = [];
+  var desc = k === "otro" ? ($("otroDesc").value || "").trim() : "";
+  if(k === "otro" && desc.length < 3){ alert("Escriba qué documento es antes de subirlo."); $("otroDesc").focus(); return; }
+  btn.disabled = true; prog.hidden = false; prog.classList.remove("err");
+  function siguiente(i){
+    if(i >= lista.length){
+      btn.disabled = false;
+      prog.textContent = errores.length ? errores.join(" ") : (hechos === 1 ? "Listo: se subió el archivo." : "Listo: se subieron " + hechos + " archivos.");
+      prog.classList.toggle("err", !!errores.length);
+      if(k === "otro" && hechos) $("otroDesc").value = "";
+      return;
+    }
+    var f = lista[i];
+    if(!/^image\/(jpeg|png|webp)$/.test(f.type) && f.size > MAX_ARCHIVO){ errores.push(f.name + " pesa más de 10 MB: mándelo por mail."); return siguiente(i + 1); }
+    prog.innerHTML = '<span class="spin"></span> Subiendo ' + esc(f.name) + (lista.length > 1 ? " (" + (i + 1) + " de " + lista.length + ")" : "") + "…";
+    leerArchivo(f)
+      .then(function(a){ return api({op:"subir", doc:k, desc:desc, nombre:a.nombre, tipo:a.tipo, b64:a.b64}); })
+      .then(function(res){ hechos++; if(res.item){ DOCS[k] = res.item; pintarItem(res.item); pintarBarra(); } siguiente(i + 1); })
+      .catch(function(e){ errores.push("No se pudo subir " + f.name + (e.publico ? ": " + e.message : ". Pruebe de nuevo.")); siguiente(i + 1); });
+  }
+  siguiente(0);
+}
+
+$("grupos").addEventListener("click", function(e){
+  var b = e.target.closest("[data-subir]");
+  if(!b) return;
+  destino = b.getAttribute("data-subir");
+  $("archivo").value = "";
+  $("archivo").click();
+});
+$("archivo").addEventListener("change", function(){ if(destino && this.files.length) subir(destino, this.files); });
+
+function fallar(msg){ $("cargandoBox").hidden = true; $("errorTxt").textContent = msg; $("errorBox").hidden = false; }
+if(!TOKEN) fallar("Abra el enlace que le enviamos por mail: lleva el código de su empresa.");
+else if(!API_URL) fallar("La carga en línea todavía no está habilitada. Mándenos la documentación por mail o por WhatsApp.");
+else api({op:"estado"}).then(function(res){ $("cargandoBox").hidden = true; pintar(res); })
+  .catch(function(e){ fallar(e.publico ? e.message : "No pudimos conectarnos. Pruebe de nuevo en un momento."); });
+</script>
+</body>
+</html>
