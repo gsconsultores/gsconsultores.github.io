@@ -474,7 +474,7 @@ var CLAVE_LOCAL = "gs-legajo-alta-v1";
    también en LD_PLANES de Legajo.gs y en el PDF de la propuesta. */
 var PLANES = {
   tramos:[[10, 39000], [25, 59000], [50, 89000]],   // [hasta N personas, abono mensual]
-  adicional:9000,                                   // por cliente o plataforma adicional, por mes
+  adicional:9000,                                   // por cliente adicional (aunque comparta plataforma), por mes
   incluidos:{abono:3, membresia:5},
   meses:10                                          // la membresía paga 10 meses de 12
 };
@@ -569,7 +569,7 @@ function pintarPlan(){
         '<p class="d">Mes a mes. Con la membresía anual pagaría ' + dinero(precio(pers, "membresia", n).anual) + ' por los 12 meses.</p>';
   }
   if(p){
-    h += '<ul><li>Incluye hasta ' + p.incl + ' clientes o plataformas' + (p.extra ? '; con ' + n + ' clientes se suman ' + p.extra + ' × ' + dinero(PLANES.adicional) + ' por mes' : '') + '.</li>';
+    h += '<ul><li>Incluye hasta ' + p.incl + ' clientes (cada uno cuenta aparte, aunque usen la misma plataforma)' + (p.extra ? '; con ' + n + ' clientes se suman ' + p.extra + ' × ' + dinero(PLANES.adicional) + ' por mes' : '') + '.</li>';
     if(plan === "membresia") h += '<li>Suma la inducción virtual de cada ingreso, la capacitación anual (Res. SRT 905/15) y la comparativa de alícuotas de ART.</li>';
     h += '<li>Los valores no incluyen el componente impositivo correspondiente al tipo de factura.</li></ul>';
   }
