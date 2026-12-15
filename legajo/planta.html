@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contratistas de la planta · GS. Consultores</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#16305C">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14.75 0 88.5 88.5'%3E%3Cpath fill='%235A9EC8' d='M0 17.5 29.5 0v18.5l-13.91 8.25z'/%3E%3Cpath fill='%23006EB0' d='M29.5 0 59 17.5l-15.59 9.25L29.5 18.5z'/%3E%3Cpath fill='%230B6EAE' d='M59 17.5 37.09 30.5l16.01 9.5L59 36.5z'/%3E%3Cpath fill='%230070AD' d='M0 17.5 59 52.5V71L0 36z'/%3E%3Cpath fill='%230870B0' d='M0 71 21.91 58 5.9 48.5 0 52z'/%3E%3Cpath fill='%235A9BC4' d='M29.5 88.5 0 71l15.59-9.25L29.5 70z'/%3E%3Cpath fill='%2300669E' d='M59 71 29.5 88.5V70l13.91-8.25z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --navy:#16305C; --navy3:#0A1830; --ink:#0E1A30; --blue:#0070AD; --sky:#5A9EC8; --aqua:#A0D5DC;
+  --orange:#E2653A; --orange2:#C9502A; --bg:#F4F6FA; --card:#fff; --muted:#5B6782; --line:#DCE2EC; --soft:#EEF2F8;
+  --ok:#1FA855; --bad:#D1393B; --r:20px;
+  --sh:0 1px 2px rgba(14,26,48,.05), 0 14px 34px rgba(14,26,48,.08);
+  --display:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 var(--body); -webkit-font-smoothing:antialiased; display:flex; flex-direction:column; min-height:100vh}
+main{flex:1}
+button,input,textarea{font:inherit; color:inherit}
+[hidden]{display:none !important}
+h1,h2,h3{font-family:var(--display); margin:0; line-height:1.15}
+.wrap{width:100%; max-width:920px; margin:0 auto; padding:0 16px}
+:focus-visible{outline:3px solid var(--orange); outline-offset:3px}
+header.top{background:var(--navy); color:#fff}
+header.top .wrap{display:flex; align-items:center; gap:12px; min-height:62px}
+.brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:#fff}
+.brand svg{width:22px; height:33px}
+.brand b{display:block; font:800 15px/1 var(--display); letter-spacing:.04em}
+.brand small{display:block; font-size:11.5px; color:var(--aqua)}
+.hero{background:linear-gradient(160deg, var(--navy) 0%, var(--navy3) 100%); color:#fff; padding:30px 0 80px}
+.hero .k{font:600 12.5px/1.2 var(--body); letter-spacing:.16em; text-transform:uppercase; color:var(--orange)}
+.hero h1{font-size:clamp(26px,4.4vw,40px); font-weight:800; font-stretch:92%; margin:10px 0 10px}
+.hero p{margin:0; color:#D3DEEE; max-width:660px}
+.cifras{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+.cifras span{background:rgba(255,255,255,.1); border-radius:999px; padding:5px 14px; font-size:14px; color:#E6EEF8}
+.cifras b{color:#fff; font-size:16px; margin-right:4px}
+.cuerpo{margin-top:-56px; padding-bottom:48px}
+.card{background:var(--card); border-radius:var(--r); box-shadow:var(--sh); padding:20px}
+@media (min-width:640px){ .card{padding:28px} }
+.card + .card{margin-top:18px}
+.card h2{font-size:19px; font-weight:800; color:var(--navy); margin-bottom:4px}
+.card h3{font-size:16px; font-weight:800; color:var(--navy); margin:18px 0 6px}
+.card p.sub{margin:0 0 14px; color:var(--muted); font-size:14px}
+.cab{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap}
+.item{display:grid; grid-template-columns:1fr auto; gap:6px 14px; align-items:start; padding:14px 0; border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item b.n{color:var(--ink); font-size:15.5px; line-height:1.35; margin-right:6px}
+.item small{display:block; color:var(--muted); font-size:13.5px; margin-top:2px; line-height:1.45}
+.item small.falta{color:#8E1F21}
+.item.baja{opacity:.62}
+.item .acc{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+.item .editar{grid-column:1 / -1; background:var(--soft); border-radius:14px; padding:14px; margin-top:6px}
+.vacio{color:var(--muted); font-size:14.5px; padding:8px 0}
+.pill{display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:600; vertical-align:2px; white-space:nowrap}
+.pill.porInvitar{background:#FFF3E0; color:#9A4E12}
+.pill.gestion{background:#E8F1FB; color:#0F4C81}
+.pill.ok{background:#E6F6EC; color:#146C38}
+.pill.mal{background:#FDECEC; color:#8E1F21}
+.pill.baja{background:#ECEEF2; color:#5B6782}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; cursor:pointer; text-decoration:none; font-weight:600; border-radius:999px; padding:10px 18px; background:var(--orange); color:#fff; font-size:14.5px; white-space:nowrap}
+.btn:hover{background:var(--orange2)}
+.btn.sec{background:var(--soft); color:var(--navy)}
+.btn.sec:hover{background:var(--line)}
+.btn.chico{padding:6px 13px; font-size:13.5px}
+.btn.peligro{background:#FDECEC; color:#8E1F21}
+.btn.peligro:hover{background:#F8D7D7}
+.btn.wa{background:#1FA855}
+.btn[disabled]{opacity:.6; cursor:wait}
+.grid{display:grid; grid-template-columns:1fr 1fr; gap:12px 14px}
+@media (max-width:620px){ .grid{grid-template-columns:1fr} .item{grid-template-columns:1fr} .item .acc{justify-content:flex-start} }
+.campo{display:block; font-size:13.5px; font-weight:600; color:var(--navy)}
+.campo.ancho{grid-column:1 / -1}
+.campo em{font-style:normal; color:var(--orange)}
+.campo .ayuda{display:block; font-weight:400; color:var(--muted); font-size:12.5px; margin-top:2px}
+.inp{width:100%; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px; font-size:15px; margin-top:6px; background:#fff; font-weight:400}
+.inp:focus{border-color:var(--sky); outline:none}
+.inp.err{border-color:var(--bad)}
+textarea.inp{resize:vertical; min-height:84px; line-height:1.45}
+.tareas{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
+.tareas label{display:inline-flex; align-items:center; gap:6px; border:1.5px solid var(--line); border-radius:999px; padding:5px 12px; font-size:14px; cursor:pointer; background:#fff; font-weight:400; color:var(--ink)}
+.tareas input{accent-color:var(--orange)}
+.tareas label:has(input:checked){border-color:var(--orange); background:#FFF4EF}
+.acciones{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:14px}
+.msg{font-size:14px; margin-top:10px}
+.msg.ok{color:#146C38}
+.msg.err{color:var(--bad)}
+.pend{display:flex; justify-content:space-between; gap:10px; align-items:center; padding:9px 12px; border-radius:12px; background:var(--soft); margin-top:8px; font-size:14px}
+.pend small{color:var(--muted)}
+.pend button{border:0; background:none; color:#8E1F21; cursor:pointer; font-size:13.5px; font-weight:600; padding:4px}
+details.pegar{margin-top:16px; border-top:1px dashed var(--line); padding-top:12px}
+details.pegar summary{cursor:pointer; color:var(--navy); font-weight:600; font-size:14.5px}
+.estado{text-align:center; padding:40px 22px}
+.estado h2{font-size:24px; margin-bottom:8px}
+.estado p{color:var(--muted); max-width:520px; margin:0 auto 16px}
+.spin{width:18px; height:18px; border-radius:50%; border:2.5px solid rgba(22,48,92,.2); border-top-color:var(--navy); animation:gira .8s linear infinite; display:inline-block; vertical-align:-3px}
+@keyframes gira{to{transform:rotate(360deg)}}
+.ico{width:18px; height:18px; flex:none; fill:currentColor}
+footer.pf{background:var(--navy3); color:#9FB0CC; font-size:13px; padding:20px 0}
+footer.pf a{color:#C9D6EA}
+@media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important} }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gs1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="29.5" y2="0"><stop offset="0" stop-color="#A0D5DC"/><stop offset="1" stop-color="#5A9EC8"/></linearGradient>
+    <linearGradient id="gs2" gradientUnits="userSpaceOnUse" x1="29.5" y1="0" x2="59" y2="0"><stop offset="0" stop-color="#5598C0"/><stop offset="1" stop-color="#006EB0"/></linearGradient>
+    <linearGradient id="gs4" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="59" y2="0"><stop offset="0" stop-color="#0070AD"/><stop offset="1" stop-color="#A0D7DC"/></linearGradient>
+  </defs>
+  <symbol id="gs-iso" viewBox="0 0 59 88.5">
+    <path fill="url(#gs1)" d="M0 17.5 29.5 0v18.5l-13.91 8.25z"/><path fill="url(#gs2)" d="M29.5 0 59 17.5l-15.59 9.25L29.5 18.5z"/>
+    <path fill="#0B6EAE" d="M59 17.5 37.09 30.5l16.01 9.5L59 36.5z"/><path fill="url(#gs4)" d="M0 17.5 59 52.5V71L0 36z"/>
+    <path fill="#0870B0" d="M0 71 21.91 58 5.9 48.5 0 52z"/><path fill="#5A9BC4" d="M29.5 88.5 0 71l15.59-9.25L29.5 70z"/><path fill="#00669E" d="M59 71 29.5 88.5V70l13.91-8.25z"/>
+  </symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://gsconsultoresargentina.com/"><svg aria-hidden="true"><use href="#gs-iso"/></svg><span><b>GS. CONSULTORES</b><small>Control de contratistas</small></span></a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="k">Control de contratistas</span>
+    <h1 id="titulo">Contratistas de la planta</h1>
+    <p>Carguen a los contratistas que ingresan a la planta. Nosotros les mandamos su enlace para subir la documentación, la revisamos y les mostramos en la portería quién puede ingresar.</p>
+    <div class="cifras" id="cifras" hidden></div>
+  </div>
+</section>
+
+<main class="wrap cuerpo">
+  <div class="card estado" id="cargandoBox"><p><span class="spin"></span> Cargando sus contratistas…</p></div>
+  <div class="card estado" id="errorBox" hidden>
+    <h2>No pudimos abrir la página</h2>
+    <p id="errorTxt"></p>
+    <a class="btn wa" href="https://wa.me/5491178295509" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg> Escribir por WhatsApp</a>
+  </div>
+
+  <div id="app" hidden>
+    <section class="card">
+      <div class="cab">
+        <div><h2>Sus contratistas</h2><p class="sub" id="listaSub"></p></div>
+        <a class="btn sec" id="btnPorteria" href="#" target="_blank" rel="noopener" hidden>Abrir la portería</a>
+      </div>
+      <div id="lista"></div>
+    </section>
+
+    <section class="card" id="cardSumar">
+      <h2>Sumar contratistas</h2>
+      <p class="sub">Con estos datos le mandamos al contratista su enlace para subir la documentación. Pueden armar una lista y enviarla junta.</p>
+      <form id="fSumar" novalidate>
+        <div class="grid">
+          <label class="campo ancho">Razón social <em>*</em><input class="inp" name="razon" maxlength="120" autocomplete="off"></label>
+          <label class="campo">CUIT <em>*</em><input class="inp" name="cuit" inputmode="numeric" maxlength="13" placeholder="30-12345678-9" autocomplete="off"></label>
+          <label class="campo">Mail de contacto <em>*</em><input class="inp" name="email" type="email" maxlength="120" autocomplete="off"><span class="ayuda">Ahí le llega el enlace para subir los papeles.</span></label>
+          <label class="campo">Nombre del contacto<input class="inp" name="contacto" maxlength="80" autocomplete="off"></label>
+          <label class="campo">Teléfono<input class="inp" name="tel" maxlength="40" autocomplete="off"></label>
+          <div class="campo ancho">Tareas que hace en la planta<span class="ayuda">Según las tareas le pedimos los cursos y papeles que correspondan. Si no marcan ninguna, queda «general».</span><div class="tareas" data-tareas></div></div>
+        </div>
+        <div class="acciones"><button class="btn sec" type="submit">Agregar a la lista</button><span class="msg err" id="sumarMsg"></span></div>
+      </form>
+      <details class="pegar">
+        <summary>¿Tienen la lista en Excel? Péguenla acá</summary>
+        <p class="sub" style="margin-top:8px">Copien las columnas en este orden: razón social, CUIT, mail, contacto y teléfono (las dos últimas pueden faltar). Entran con tarea «general»: si hacen otras, corríjanlas en la lista de abajo antes de enviar.</p>
+        <textarea class="inp" id="pegado" rows="5" placeholder="Montajes del Sur S.R.L.	30-71234567-8	admin@montajes.com.ar	Juan Pérez	11 5555-1234"></textarea>
+        <div class="acciones"><button class="btn sec" type="button" id="btnPegar">Agregar a la lista</button></div>
+        <div class="msg" id="pegarMsg"></div>
+      </details>
+      <div id="pendientes" hidden>
+        <h3>Para enviar</h3>
+        <div id="pendLista"></div>
+        <div class="acciones"><button class="btn" type="button" id="btnEnviar">Enviar</button></div>
+      </div>
+      <div class="msg" id="enviarMsg"></div>
+    </section>
+
+    <section class="card">
+      <h2>Datos de la planta</h2>
+      <p class="sub" id="datosSub"></p>
+      <div class="grid">
+        <label class="campo ancho">Dirección de la planta<input class="inp" id="dDir" maxlength="160"></label>
+        <label class="campo ancho">Mails que ven el tablero de la portería<span class="ayuda">Separados por coma. Se abre con la cuenta de Google de cada mail; para sumar o sacar a alguien, cámbienlo acá y nosotros actualizamos el acceso.</span><textarea class="inp" id="dMails" rows="2"></textarea></label>
+        <label class="campo ancho">Requisitos propios de la planta<span class="ayuda">Lo que quieren que le pidamos a cada contratista además de lo de ley (inducción, seguros especiales, horarios de ingreso…). Sale en la invitación.</span><textarea class="inp" id="dReq" rows="4" maxlength="2000"></textarea></label>
+      </div>
+      <div class="acciones"><button class="btn" type="button" id="btnDatos">Guardar cambios</button></div>
+      <div class="msg" id="datosMsg"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="pf"><div class="wrap">GS. Consultores · Tel. y WhatsApp 11 7829 5509 · <a href="mailto:Contacto@gsconsultoresargentina.com">Contacto@gsconsultoresargentina.com</a></div></footer>
+
+<script>
+"use strict";
+/* El mismo Apps Script de la web (Plantas.gs, por Legajo.gs). Para probar en la compu: planta.html?api=/mock-api&c=... */
+var API_URL = "https://script.google.com/macros/s/AKfycbz2WvlHX4MuI8La5S-SsHoa8RwcPdsoybEi2ioN0Xamcw48BTG8hwCehpyIfrjKYXhfgw/exec";
+(function(){
+  var h = location.hostname;
+  if(h === "localhost" || h === "127.0.0.1"){
+    var m = /[?&]api=([^&]+)/.exec(location.search);
+    if(m) API_URL = decodeURIComponent(m[1]);
+  }
+})();
+var TOKEN = (function(){ var m = /[?&]c=([\w.-]+)/.exec(location.search); return m ? m[1] : ""; })();
+var CLAVE_PEND = "gs-planta-pend:" + TOKEN.split(".")[0];
+var EST = null, PEND = [], TAREAS = [], MAX = 30;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+function digitos(s){ return String(s || "").replace(/\D/g, ""); }
+function cuitOk(s){
+  var d = digitos(s);
+  if(d.length !== 11) return false;
+  var m = [5,4,3,2,7,6,5,4,3,2], t = 0;
+  for(var i = 0; i < 10; i++) t += (+d.charAt(i)) * m[i];
+  var v = 11 - t % 11; if(v === 11) v = 0; if(v === 10) v = 9;
+  return v === +d.charAt(10);
+}
+function cuitTxt(s){ var d = digitos(s); return d.length === 11 ? d.slice(0, 2) + "-" + d.slice(2, 10) + "-" + d.slice(10) : String(s || "").trim(); }
+function mailOk(s){ return /^[^\s@<>()"',;:]+@[^\s@<>()"',;:]+\.[a-z]{2,}$/i.test(String(s || "")); }
+
+function api(cuerpo){
+  cuerpo.accion = "legajo"; cuerpo.c = TOKEN;
+  var pedido = (API_URL === "parent" && window.parent !== window && window.parent.__api)
+    ? Promise.resolve(window.parent.__api(JSON.stringify(cuerpo)))      // solo para las pruebas en la compu
+    : fetch(API_URL, {method:"POST", body:JSON.stringify(cuerpo)}).then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+  return pedido.then(function(res){ if(!res || !res.ok){ var e = new Error((res && res.error) || "Sin respuesta del servidor."); e.publico = !!(res && res.error); throw e; } return res; });
+}
+function errorTxt(e){ return e.publico ? e.message : "No pudimos conectarnos. Pruebe de nuevo en un momento."; }
+function ocupado(btn, si, txt){
+  btn.disabled = si;
+  if(si){ btn.dataset.t = btn.textContent; btn.innerHTML = '<span class="spin"></span> ' + esc(txt || "Guardando…"); }
+  else if(btn.dataset.t) btn.textContent = btn.dataset.t;
+}
+function msg(el, t, ok){ el.textContent = t || ""; el.className = "msg " + (t ? (ok ? "ok" : "err") : ""); }
+
+/* ---------- Tareas (casilleros) ---------- */
+function htmlTareas(sel, pref){
+  var lista = String(sel || "").split(",").map(function(t){ return t.trim(); });
+  return TAREAS.map(function(t, i){
+    return '<label><input type="checkbox" value="' + esc(t) + '" id="' + pref + i + '"' + (lista.indexOf(t) >= 0 ? " checked" : "") + '> ' + esc(t) + '</label>';
+  }).join("");
+}
+function leerTareas(box){
+  var v = Array.prototype.map.call(box.querySelectorAll("input:checked"), function(x){ return x.value; });
+  if(v.length > 1) v = v.filter(function(t){ return t !== "general"; });     // «general» solo si no hay otra
+  return (v.length ? v : ["general"]).join(", ");
+}
+function leerForm(f){
+  return {razon:f.razon.value.trim(), cuit:cuitTxt(f.cuit.value), email:f.email.value.trim().toLowerCase(), contacto:f.contacto.value.trim(),
+          tel:f.tel.value.trim(), tareas:leerTareas(f.querySelector("[data-tareas]"))};
+}
+function validar(c, f){
+  var err = [];
+  if(c.razon.length < 2) err.push(["razon", "Falta la razón social."]);
+  if(!cuitOk(c.cuit)) err.push(["cuit", "El CUIT no es válido."]);
+  if(!mailOk(c.email)) err.push(["email", "El mail no es válido."]);
+  if(f){
+    ["razon", "cuit", "email"].forEach(function(k){ f[k].classList.toggle("err", err.some(function(e){ return e[0] === k; })); });
+    if(err.length) f[err[0][0]].focus();
+  }
+  return err.map(function(e){ return e[1]; }).join(" ");
+}
+function cuitRepetido(c, filaPropia){
+  var d = digitos(c.cuit);
+  var enLista = (EST ? EST.contratistas : []).filter(function(x){ return x.estado !== "baja" && x.fila !== filaPropia && digitos(x.cuit) === d; })[0];
+  if(enLista) return "Ese CUIT ya está cargado como " + enLista.razon + ".";
+  if(filaPropia == null && PEND.some(function(x){ return digitos(x.cuit) === d; })) return "Ese CUIT ya está en la lista para enviar.";
+  return "";
+}
+
+/* ---------- Lista de contratistas ---------- */
+var PILL = {Habilitado:"ok", "En gestión":"gestion", Observado:"mal", Inhabilitado:"mal"};
+function pintarLista(){
+  var cs = EST.contratistas.slice().sort(function(a, b){
+    var x = (a.estado === "baja") - (b.estado === "baja");
+    return x || a.razon.localeCompare(b.razon, "es");
+  });
+  var act = cs.filter(function(c){ return c.estado !== "baja"; });
+  var hab = act.filter(function(c){ return c.empresa === "Habilitado"; }).length, porInv = act.filter(function(c){ return c.estado === "porInvitar"; }).length;
+  $("cifras").innerHTML = '<span><b>' + act.length + '</b>' + (act.length === 1 ? "contratista" : "contratistas") + '</span>' +
+    '<span><b>' + hab + '</b>' + (hab === 1 ? "habilitado" : "habilitados") + '</span>' + (porInv ? '<span><b>' + porInv + '</b>por invitar</span>' : '');
+  $("cifras").hidden = false;
+  $("listaSub").textContent = act.length ? "El estado de cada uno y lo que le falta. Se actualiza cuando revisamos su documentación." : "";
+  if(!cs.length){ $("lista").innerHTML = '<p class="vacio">Todavía no cargaron contratistas: súmenlos acá abajo.</p>'; return; }
+  $("lista").innerHTML = cs.map(function(c){
+    var pill = c.estado === "porInvitar" ? '<span class="pill porInvitar">Por invitar</span>'
+             : c.estado === "baja" ? '<span class="pill baja">De baja</span>'
+             : '<span class="pill ' + (PILL[c.empresa] || "gestion") + '">' + esc(c.empresa || "Invitado") + '</span>';
+    var datos = [c.cuit, c.email, c.contacto, c.tel].filter(Boolean).map(esc).join(" · ");
+    var acc = c.estado === "porInvitar"
+      ? '<button class="btn sec chico" type="button" data-editar="' + c.fila + '">Corregir</button><button class="btn peligro chico" type="button" data-quitar="' + c.fila + '">Quitar</button>'
+      : c.estado === "invitado" ? '<button class="btn peligro chico" type="button" data-baja="' + c.fila + '">Dar de baja</button>' : '';
+    return '<div class="item' + (c.estado === "baja" ? " baja" : "") + '" data-fila="' + c.fila + '"><div>' +
+      '<b class="n">' + esc(c.razon) + '</b>' + pill +
+      '<small>' + datos + '</small>' +
+      '<small>Tareas: ' + esc(c.tareas || "general") + '</small>' +
+      (c.nada ? '<small>Todavía no subió documentación.</small>' : c.docs ? '<small>Documentos aprobados: ' + esc(c.docs) + '</small>' : '') +
+      (c.falta && c.falta.length ? '<small class="falta">Falta: ' + c.falta.map(esc).join(" · ") + (c.faltaMas ? " y " + c.faltaMas + " más" : "") + '</small>' : '') +
+      '<small>' + esc(c.txt || "") + '</small>' +
+      '</div><div class="acc">' + acc + '</div><div class="editar" hidden></div></div>';
+  }).join("");
+}
+function porFila(f){ return EST.contratistas.filter(function(c){ return c.fila === +f; })[0]; }
+
+function abrirEditor(c){
+  var box = document.querySelector('.item[data-fila="' + c.fila + '"] .editar');
+  if(!box.hidden){ box.hidden = true; return; }
+  box.innerHTML = '<form novalidate><div class="grid">' +
+    '<label class="campo ancho">Razón social <em>*</em><input class="inp" name="razon" maxlength="120" value="' + esc(c.razon) + '"></label>' +
+    '<label class="campo">CUIT <em>*</em><input class="inp" name="cuit" maxlength="13" value="' + esc(c.cuit) + '"></label>' +
+    '<label class="campo">Mail de contacto <em>*</em><input class="inp" name="email" type="email" maxlength="120" value="' + esc(c.email) + '"></label>' +
+    '<label class="campo">Nombre del contacto<input class="inp" name="contacto" maxlength="80" value="' + esc(c.contacto) + '"></label>' +
+    '<label class="campo">Teléfono<input class="inp" name="tel" maxlength="40" value="' + esc(c.tel) + '"></label>' +
+    '<div class="campo ancho">Tareas<div class="tareas" data-tareas>' + htmlTareas(c.tareas, "e" + c.fila + "_") + '</div></div></div>' +
+    '<div class="acciones"><button class="btn" type="submit">Guardar</button><button class="btn sec" type="button" data-cerrar>Cancelar</button></div><div class="msg"></div></form>';
+  box.hidden = false;
+  var f = box.querySelector("form");
+  f.querySelector("[data-cerrar]").onclick = function(){ box.hidden = true; };
+  f.onsubmit = function(ev){
+    ev.preventDefault();
+    var d = leerForm(f), m = f.querySelector(".msg"), e = validar(d, f) || cuitRepetido(d, c.fila);
+    if(e){ msg(m, e); return; }
+    var b = f.querySelector("button[type=submit]");
+    ocupado(b, true);
+    api({op:"planta_editar", fila:c.fila, razon:c.razon, contratista:d})
+      .then(function(){ return cargar(); })
+      .catch(function(err){ ocupado(b, false); msg(m, errorTxt(err)); });
+  };
+  f.razon.focus();
+}
+
+$("lista").addEventListener("click", function(e){
+  var b = e.target.closest("button");
+  if(!b) return;
+  var c;
+  if(b.dataset.editar){ c = porFila(b.dataset.editar); if(c) abrirEditor(c); return; }
+  if(b.dataset.quitar){
+    c = porFila(b.dataset.quitar);
+    if(!c || !confirm("¿Quitar a " + c.razon + " de la lista? Todavía no le mandamos la invitación, así que no recibe nada.")) return;
+    ocupado(b, true, "Quitando…");
+    api({op:"planta_quitar", fila:c.fila, razon:c.razon}).then(cargar).catch(function(err){ ocupado(b, false); alert(errorTxt(err)); });
+    return;
+  }
+  if(b.dataset.baja){
+    c = porFila(b.dataset.baja);
+    if(!c || !confirm("¿Dar de baja a " + c.razon + "?\n\nSu personal deja de figurar en la portería (no puede ingresar) y no le pedimos más documentación. Si fue un error, escríbanos y lo volvemos a activar.")) return;
+    ocupado(b, true, "Dando de baja…");
+    api({op:"planta_baja", fila:c.fila, razon:c.razon}).then(cargar).catch(function(err){ ocupado(b, false); alert(errorTxt(err)); });
+  }
+});
+
+/* ---------- Lista para enviar ---------- */
+function guardarPend(){ try{ localStorage.setItem(CLAVE_PEND, JSON.stringify(PEND)); }catch(e){} }
+function pintarPend(){
+  $("pendientes").hidden = !PEND.length;
+  $("btnEnviar").textContent = PEND.length === 1 ? "Enviar 1 contratista" : "Enviar " + PEND.length + " contratistas";
+  $("pendLista").innerHTML = PEND.map(function(c, i){
+    return '<div class="pend"><span><b>' + esc(c.razon) + '</b><br><small>' + esc(c.cuit) + ' · ' + esc(c.email) + ' · Tareas: ' + esc(c.tareas) + '</small></span>' +
+      '<button type="button" data-sacar="' + i + '">Sacar</button></div>';
+  }).join("");
+  guardarPend();
+}
+$("pendLista").addEventListener("click", function(e){
+  var b = e.target.closest("[data-sacar]");
+  if(b){ PEND.splice(+b.dataset.sacar, 1); pintarPend(); }
+});
+$("fSumar").addEventListener("submit", function(e){
+  e.preventDefault();
+  var f = this, c = leerForm(f), err = validar(c, f) || cuitRepetido(c);
+  if(!err && PEND.length >= MAX) err = "Envíen esta lista y después sigan con otra (hasta " + MAX + " por vez).";
+  msg($("sumarMsg"), err);
+  if(err) return;
+  PEND.push(c);
+  msg($("enviarMsg"), "");
+  f.reset();
+  f.querySelector("[data-tareas]").innerHTML = htmlTareas("", "t");
+  pintarPend();
+  f.razon.focus();
+});
+$("btnPegar").addEventListener("click", function(){
+  var filas = $("pegado").value.split(/\r?\n/).map(function(l){ return l.trim(); }).filter(Boolean), malas = [], n = 0;
+  filas.forEach(function(l, i){
+    var p = l.split(/\t|;/).map(function(x){ return x.trim(); });
+    if(i === 0 && /raz[oó]n|cuit/i.test(l) && !cuitOk(p[1])) return;      // fila de títulos
+    var c = {razon:p[0] || "", cuit:cuitTxt(p[1]), email:(p[2] || "").toLowerCase(), contacto:p[3] || "", tel:p[4] || "", tareas:"general"};
+    var e = validar(c) || cuitRepetido(c);
+    if(!e && PEND.length >= MAX) e = "ya hay " + MAX + " en la lista";
+    if(e){ malas.push((c.razon || "Fila " + (i + 1)) + ": " + e); return; }
+    PEND.push(c); n++;
+  });
+  if(n) msg($("enviarMsg"), "");
+  pintarPend();
+  if(n) $("pegado").value = "";
+  msg($("pegarMsg"), (n ? "Se agregaron " + n + "." : "No se agregó ninguno.") + (malas.length ? " Revisen: " + malas.join(" · ") : ""), !malas.length && n);
+});
+$("btnEnviar").addEventListener("click", function(){
+  var b = this;
+  if(!PEND.length) return;
+  ocupado(b, true, "Enviando…");
+  msg($("enviarMsg"), "");
+  api({op:"planta_sumar", contratistas:PEND}).then(function(res){
+    ocupado(b, false);
+    PEND = []; pintarPend();
+    return cargar().then(function(){
+      msg($("enviarMsg"), (res.sumados === 1 ? "Listo: cargamos 1 contratista." : "Listo: cargamos " + res.sumados + " contratistas.") + " Les mandamos la invitación " + EST.plazo + ".", true);
+    });
+  }).catch(function(err){ ocupado(b, false); msg($("enviarMsg"), errorTxt(err)); });
+});
+
+/* ---------- Datos de la planta ---------- */
+function pintarDatos(){
+  var p = EST.planta;
+  $("datosSub").textContent = p.nombre + (p.cuit ? " · CUIT " + p.cuit : "") + " · N° " + p.id;
+  $("dDir").value = p.dir || ""; $("dMails").value = p.mails || ""; $("dReq").value = p.req || "";
+}
+$("btnDatos").addEventListener("click", function(){
+  var b = this, mails = $("dMails").value, malos = mails.split(/[\s,;]+/).filter(function(m){ return m && !mailOk(m); });
+  if(malos.length){ msg($("datosMsg"), "Revisen estos mails: " + malos.join(", ")); return; }
+  var antes = EST.planta.mails;
+  ocupado(b, true);
+  api({op:"planta_datos", datos:{dir:$("dDir").value, mails:mails, req:$("dReq").value}}).then(function(res){
+    ocupado(b, false);
+    return cargar().then(function(){
+      msg($("datosMsg"), !res.cambios ? "No había cambios." : "Guardado." + (EST.planta.mails !== antes ? " Ya nos llegó el aviso para actualizar quién ve el tablero." : "") +
+        " Los requisitos nuevos salen en las próximas invitaciones.", true);
+    });
+  }).catch(function(err){ ocupado(b, false); msg($("datosMsg"), errorTxt(err)); });
+});
+
+/* ---------- Carga ---------- */
+function cargar(){
+  return api({op:"planta"}).then(function(res){
+    EST = res; TAREAS = res.tareas || []; MAX = res.max || MAX;
+    $("titulo").textContent = res.planta.nombre;
+    document.title = "Contratistas de " + res.planta.nombre + " · GS. Consultores";
+    var t = res.tablero;
+    $("btnPorteria").hidden = !t;
+    if(t){ $("btnPorteria").href = t.url; $("btnPorteria").title = "Se abre con la cuenta de Google de: " + t.mails; }
+    pintarLista();
+    var ft = $("fSumar").querySelector("[data-tareas]");
+    if(!ft.innerHTML) ft.innerHTML = htmlTareas("", "t");
+    pintarDatos();
+  });
+}
+function fallar(m){ $("cargandoBox").hidden = true; $("errorTxt").textContent = m; $("errorBox").hidden = false; }
+try{ PEND = JSON.parse(localStorage.getItem(CLAVE_PEND) || "[]"); if(!Array.isArray(PEND)) PEND = []; }catch(e){ PEND = []; }
+if(!TOKEN) fallar("Abran el enlace que les mandamos por mail: lleva el código de la planta.");
+else cargar().then(function(){ $("cargandoBox").hidden = true; $("app").hidden = false; pintarPend(); })
+  .catch(function(e){ fallar(errorTxt(e)); });
+</script>
+</body>
+</html>
