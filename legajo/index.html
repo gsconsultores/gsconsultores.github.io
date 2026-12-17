@@ -82,6 +82,10 @@ header.top .btn{margin-left:auto; flex:none}
 .hero h1{font-size:clamp(30px,5.2vw,52px); font-weight:800; font-stretch:92%; margin:16px 0 18px; max-width:860px; text-wrap:balance}
 .hero h1 em{font-style:normal; color:var(--orange)}
 .hero p.lead{font-size:18px; color:#D3DEEE; max-width:660px; margin:0 0 26px}
+.promo-h{display:flex; align-items:center; gap:10px; width:fit-content; max-width:100%; margin:0 0 22px; padding:10px 18px; border-radius:14px; background:var(--orange); color:#fff; font-size:16px; line-height:1.35}
+.promo-h b{font-weight:800}
+.promo-n{margin:0 0 16px; padding:12px 14px; border-radius:12px; background:#FFF4EE; border:1.5px solid #F6C9B6; font-size:14px; color:var(--ink)}
+.promo-n b{color:var(--orange2)}
 .facts{display:flex; flex-wrap:wrap; gap:10px; margin:0; padding:0; list-style:none}
 .facts li{display:flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); font-size:14px}
 .facts .ico{width:18px; height:18px; color:var(--aqua)}
@@ -266,6 +270,7 @@ footer.pf a:hover{text-decoration:underline}
     <span class="eyebrow">Legajo al Día · Inscripción</span>
     <h1>Inscriba a su empresa y deje la <em>documentación de ingreso</em> en nuestras manos</h1>
     <p class="lead">Complete los datos de la empresa, el plan y los clientes donde ingresa su personal. Revisamos la inscripción y le enviamos la bienvenida con los pasos para empezar.</p>
+    <p class="promo-h" data-promo="si"><span><b>Lanzamiento:</b> inscribiéndose hasta el 31 de marzo de 2027, el primer mes es sin cargo.</span></p>
     <ul class="facts">
       <li><svg class="ico"><use href="#i-clock"/></svg>Unos cinco minutos</li>
       <li><svg class="ico"><use href="#i-key"/></svg>Sin crear usuarios ni contraseñas</li>
@@ -299,6 +304,7 @@ footer.pf a:hover{text-decoration:underline}
       <fieldset class="sec">
         <h2><span class="n">2</span>El plan</h2>
         <p class="sub">El valor depende de cuántas personas ingresan a clientes. Puede cambiar de plan más adelante.</p>
+        <p class="promo-n" data-promo="si"><b>Primer mes sin cargo</b> para las inscripciones hasta el 31/03/2027: el primer pago se hace al empezar el segundo mes, y con la membresía anual son 13 meses de servicio pagando 10. Pide quedarse al menos 3 meses.</p>
         <div class="row c2">
           <div class="fld"><label for="fPersonas">Personas que ingresan a clientes *</label><input class="inp" id="fPersonas" data-k="personas" type="number" min="1" max="9999" inputmode="numeric" placeholder="Ej.: 12"></div>
           <div class="fld"><label for="fPago">Forma de pago preferida</label><select class="sel" id="fPago" data-k="pago"></select></div>
@@ -306,8 +312,8 @@ footer.pf a:hover{text-decoration:underline}
         <div class="fld">
           <span class="lbl" id="lbPlan">Plan *</span>
           <div class="radios c2" role="radiogroup" aria-labelledby="lbPlan" id="rPlan">
-            <label class="chk"><input type="radio" name="plan" value="membresia"><span class="box" aria-hidden="true"></span><span>Membresía anual <span class="tag">Recomendada</span><small>Paga 10 meses de 12, precio congelado en 2027, hasta 5 clientes y capacitaciones incluidas.</small></span></label>
-            <label class="chk"><input type="radio" name="plan" value="abono"><span class="box" aria-hidden="true"></span><span>Abono mensual<small>Mes a mes, hasta 3 clientes incluidos.</small></span></label>
+            <label class="chk"><input type="radio" name="plan" value="membresia"><span class="box" aria-hidden="true"></span><span>Membresía anual <span class="tag">Recomendada</span><small><span data-promo="si">13 meses de servicio pagando 10</span><span data-promo="no" hidden>Paga 10 meses de 12</span>, precio congelado en 2027, hasta 5 clientes y capacitaciones incluidas.</small></span></label>
+            <label class="chk"><input type="radio" name="plan" value="abono"><span class="box" aria-hidden="true"></span><span>Abono mensual<small>Mes a mes, hasta 3 clientes incluidos.<span data-promo="si"> El primer mes, sin cargo.</span></small></span></label>
           </div>
         </div>
         <div class="fld" id="fldCuotas" hidden>
@@ -393,6 +399,7 @@ footer.pf a:hover{text-decoration:underline}
             <li>El abono mensual se paga por adelantado, mes a mes, y se puede dar de baja con 30 días de aviso. La membresía anual cubre 12 meses con el precio congelado, en uno o dos pagos.</li>
             <li>El servicio no incluye las primas de seguros, los aranceles de plataformas de terceros ni los trabajos que se cotizan aparte (capacitaciones presenciales, programas de seguridad, gestiones con la ART).</li>
             <li>Los datos de la empresa y del personal se usan solo para gestionar su ingreso a los clientes y se guardan de forma confidencial. Al terminar el servicio se devuelven o se eliminan a pedido de la empresa.</li>
+            <li data-promo="si">Promoción de lanzamiento, para las inscripciones recibidas hasta el 31/03/2027: el primer mes es sin cargo y el primer pago se hace al empezar el segundo mes (con la membresía anual son 13 meses de servicio pagando 10). Pide una permanencia mínima de 3 meses: si la empresa se da de baja antes, se factura el primer mes. Los clientes adicionales del abono mensual y los servicios que se cotizan aparte se cobran desde el inicio.</li>
           </ol>
         </details>
         <div class="acepta">
@@ -405,7 +412,7 @@ footer.pf a:hover{text-decoration:underline}
 
       <div class="acc">
         <button class="btn" type="submit" id="bEnviar">Enviar la inscripción <svg class="ico"><use href="#i-send"/></svg></button>
-        <p>Revisamos los datos y le confirmamos el alta dentro de las 48 h hábiles. No se cobra nada hasta la confirmación.</p>
+        <p>Revisamos los datos y le confirmamos el alta dentro de las 48 h hábiles. <span data-promo="si">El primer mes es sin cargo.</span><span data-promo="no" hidden>No se cobra nada hasta la confirmación.</span></p>
       </div>
       <div class="alt" id="alt" hidden>
         <p id="altMsg"></p>
@@ -435,7 +442,8 @@ footer.pf a:hover{text-decoration:underline}
         <li><span><b>Armamos los legajos</b>, los cargamos en las plataformas de sus clientes y le avisamos quién está habilitado.</span></li>
         <li><span><b>Le avisamos antes de cada vencimiento</b> y le mandamos un reporte todos los meses.</span></li>
       </ol>
-      <p class="nota"><b>Sin cargo hasta el alta:</b> el primer pago se hace recién cuando confirmamos la inscripción.</p>
+      <p class="nota" data-promo="si"><b>Primer mes sin cargo:</b> inscribiéndose hasta el 31/03/2027, el primer pago se hace recién al empezar el segundo mes.</p>
+      <p class="nota" data-promo="no" hidden><b>Sin cargo hasta el alta:</b> el primer pago se hace recién cuando confirmamos la inscripción.</p>
     </div>
     <div class="card ayuda">
       <h3>¿Tiene dudas?</h3>
@@ -478,6 +486,11 @@ var PLANES = {
   incluidos:{abono:3, membresia:5},
   meses:10                                          // la membresía paga 10 meses de 12
 };
+
+/* Promoción de lanzamiento: primer mes sin cargo para las inscripciones hasta esta
+   fecha (incluida). Igual que LD_PROMO de Legajo.gs y el recuadro de la hoja 3 del PDF. */
+var PROMO = {hasta:"2027-03-31", permanencia:3};
+var EN_PROMO = (function(){ var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2) <= PROMO.hasta; })();
 
 var MAX_ARCHIVO = 10 * 1024 * 1024;   // por archivo, ya achicado
 var MAX_TOTAL = 20 * 1024 * 1024;     // entre todos
@@ -554,22 +567,26 @@ function pintarPlan(){
   var box = $("plan"), plan = radio("plan"), pers = entero($("fPersonas").value);
   if(!plan || pers < 1){ box.hidden = true; return; }
   var n = Math.max(1, clientesCargados()), p = precio(pers, plan, n), h = "";
-  var nombre = plan === "membresia" ? "Membresía anual" : "Abono mensual";
+  var nombre = plan === "membresia" ? "Membresía anual" : "Abono mensual", total = EN_PROMO ? 13 : 12;
   if(!p){
     h = '<div class="k">' + nombre + ' · ' + esc(tramo(pers)) + '</div><div class="v">A medida</div>' +
-        '<p class="d">Para más de ' + PLANES.tramos[PLANES.tramos.length - 1][0] + ' personas armamos el valor según los clientes y la documentación que piden. Se lo confirmamos en el mail de alta.</p>';
+        '<p class="d">Para más de ' + PLANES.tramos[PLANES.tramos.length - 1][0] + ' personas armamos el valor según los clientes y la documentación que piden. Se lo confirmamos en el mail de alta.' +
+        (EN_PROMO ? ' El primer mes es sin cargo.' : '') + '</p>';
   }else if(plan === "membresia"){
     var cuotas = radio("cuotas") === "2" ? 2 : 1;
     h = '<div class="k">Membresía anual · ' + esc(tramo(pers)) + '</div>' +
         '<div class="v">' + dinero(p.anual) + '</div>' +
-        '<p class="d">12 meses pagando ' + PLANES.meses + (cuotas === 2 ? ' · 2 cuotas de ' + dinero(p.anual / 2) : ' · en un solo pago') + '. Equivale a ' + dinero(p.anual / 12) + ' por mes.</p>';
+        '<p class="d">' + total + ' meses de servicio pagando ' + PLANES.meses + (cuotas === 2 ? ' · 2 cuotas de ' + dinero(p.anual / 2) : ' · en un solo pago') + '. Equivale a ' + dinero(p.anual / total) + ' por mes.</p>';
   }else{
     h = '<div class="k">Abono mensual · ' + esc(tramo(pers)) + '</div>' +
         '<div class="v">' + dinero(p.mensual) + ' <span style="font-size:16px;font-weight:600">por mes</span></div>' +
-        '<p class="d">Mes a mes. Con la membresía anual pagaría ' + dinero(precio(pers, "membresia", n).anual) + ' por los 12 meses.</p>';
+        '<p class="d">Mes a mes.' + (EN_PROMO ? ' El primer mes es sin cargo.' : '') + ' Con la membresía anual pagaría ' + dinero(precio(pers, "membresia", n).anual) + ' por ' + total + ' meses.</p>';
   }
   if(p){
     h += '<ul><li>Incluye hasta ' + p.incl + ' clientes (cada uno cuenta aparte, aunque usen la misma plataforma)' + (p.extra ? '; con ' + n + ' clientes se suman ' + p.extra + ' × ' + dinero(PLANES.adicional) + ' por mes' : '') + '.</li>';
+    if(EN_PROMO) h += '<li>Promoción de lanzamiento: el primer pago se hace al empezar el segundo mes' +
+      (plan === "abono" && p.extra ? ' (el primer mes solo se abonan los clientes adicionales, ' + dinero(p.extra * PLANES.adicional) + ')' : '') +
+      '. Pide quedarse al menos ' + PROMO.permanencia + ' meses.</li>';
     if(plan === "membresia") h += '<li>Suma la inducción virtual de cada ingreso, la capacitación anual (Res. SRT 905/15) y la comparativa de alícuotas de ART.</li>';
     h += '<li>Los valores no incluyen el componente impositivo correspondiente al tipo de factura.</li></ul>';
   }
@@ -814,6 +831,7 @@ function textoInscripcion(d){
   L.push("", "Contacto: " + d.contacto.nombre + (d.contacto.cargo ? " (" + d.contacto.cargo + ")" : "") + " · " + d.contacto.email + " · " + d.contacto.tel);
   if(d.contacto.fact) L.push("Facturación: " + d.contacto.fact);
   if(d.coment) L.push("", d.coment);
+  if(EN_PROMO) L.push("", "Promoción de lanzamiento: primer mes sin cargo.");
   L.push("", "Aceptamos las condiciones del servicio y autorizamos a GS. Consultores a gestionar la documentación ante nuestros clientes.");
   return L.join("\n");
 }
@@ -952,6 +970,7 @@ $("f").addEventListener("submit", function(e){
 });
 
 /* ================= Arranque ================= */
+Array.prototype.forEach.call(document.querySelectorAll("[data-promo]"), function(e){ e.hidden = (e.getAttribute("data-promo") === "si") !== EN_PROMO; });
 $("fRubro").innerHTML = opciones(RUBROS, "Elija una opción");
 $("fPago").innerHTML = opciones(PAGOS, "Elija una opción");
 cargarLocal();
